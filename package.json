@@ -1,0 +1,77 @@
+{
+  "name": "nimpulse",
+  "version": "1.0.0",
+  "description": "NimPulse: the heartbeat of reliable NVIDIA inference in OpenCode, with measured rate control, congestion backoff, latency telemetry, and local recovery",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "nimpulse": "bin/nvidia-adaptive-gateway.js",
+    "nimpace": "bin/nvidia-adaptive-gateway.js",
+    "nvidia-adaptive-gateway": "bin/nvidia-adaptive-gateway.js"
+  },
+  "workspaces": [
+    "opencode-plugin"
+  ],
+  "scripts": {
+    "start": "node src/server.js",
+    "setup": "node scripts/setup.js",
+    "uninstall": "node scripts/uninstall.js",
+    "test": "node --test tests/*.test.js",
+    "test:push": "node tests/push.integration.js",
+    "check": "node --check src/policy.js && node --check src/adaptive.js && node --check src/config.js && node --check src/store.js && node --check src/gateway.js && node --check src/server.js && node --check scripts/service.js && node --check scripts/node-path.js && node --check scripts/doctor.js && node --check scripts/configure-opencode.js && node --check scripts/verify.js && node --check scripts/push.js && node --check scripts/setup.js && node --check scripts/uninstall.js && node --check opencode-plugin/index.js && node --check opencode-plugin/recovery.js && node --check tests/push.integration.js && node --check bin/nvidia-adaptive-gateway.js",
+    "doctor": "node scripts/doctor.js",
+    "verify": "node scripts/verify.js",
+    "push": "node scripts/push.js",
+    "configure:install": "node scripts/configure-opencode.js install",
+    "configure:uninstall": "node scripts/configure-opencode.js uninstall",
+    "configure:status": "node scripts/configure-opencode.js status",
+    "service:install": "node scripts/service.js install",
+    "service:ensure": "node scripts/service.js ensure",
+    "service:restart": "node scripts/service.js restart",
+    "service:stop": "node scripts/service.js stop",
+    "service:status": "node scripts/service.js status",
+    "service:uninstall": "node scripts/service.js uninstall",
+    "prepublishOnly": "npm test && npm run check && npm run test:push"
+  },
+  "dependencies": {
+    "@opencode/plugin": "2.4.5",
+    "jsonc-parser": "3.3.1"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.2",
+    "glob": "15.0.2",
+    "minimatch": "11.0.10",
+    "tar": "8.1.4"
+  },
+  "keywords": [
+    "opencode",
+    "nvidia",
+    "rate-limit",
+    "retry",
+    "gateway",
+    "openai-compatible",
+    "429"
+  ],
+  "license": "MIT",
+  "files": [
+    "bin/",
+    "assets/",
+    "src/",
+    "scripts/",
+    "opencode-plugin/",
+    "opencode.jsonc",
+    "tests/",
+    "gateway.config.json",
+    "AGENTS.md",
+    "VERSION",
+    "ENGINEERING_REVIEW.md",
+    "README.md",
+    "LATENCY.md",
+    "MIGRATION.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "SECURITY.md"
+  ]
+}
